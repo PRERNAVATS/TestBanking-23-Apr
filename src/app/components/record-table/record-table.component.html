@@ -1,0 +1,120 @@
+<!-- <div>
+
+  <input type="date" [(ngModel)]="selectedDate">
+  <button (click)="filterByDate()">Filter</button>
+
+  <table border="1" width="100%">
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Description</th>
+        <th>Type</th>
+        <th (click)="sortByAmount()">Amount ($)</th>
+        <th>Available Balance</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let txn of filteredTransactions">
+        <td>{{ txn.date }}</td>
+        <td>{{ txn.description }}</td>
+        <td>{{ txn.type }}</td>
+        <td>{{ txn.amount }}</td>
+        <td>{{ txn.balance }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+</div> -->
+
+<div class="container mt-4">
+
+  <!-- Header -->
+  <h2 class="text-center mb-4 text-success fw-bold">
+    Banking Transactions
+  </h2>
+
+  <!-- Filter Section -->
+  <div class="row mb-3 justify-content-center">
+    <div class="col-md-4">
+      <input
+        type="date"
+        class="form-control shadow-sm"
+        [(ngModel)]="selectedDate"
+      >
+    </div>
+
+    <div class="col-md-2">
+      <button
+        class="btn btn-success w-100 shadow-sm"
+        (click)="filterByDate()"
+      >
+        Filter
+      </button>
+    </div>
+  </div>
+
+  <!-- Table Card -->
+  <div class="card border-0">
+    <div class="card-body p-0">
+
+      <table class="table table-hover table-striped mb-0">
+
+        <thead class="table-dark">
+          <tr>
+            <th>Date</th>
+            <th>Description</th>
+            <th>Type</th>
+
+            <!-- Clickable Sort -->
+            <th (click)="sortByAmount()" style="cursor:pointer;">
+              Amount ($) 
+            </th>
+
+            <th>Available Balance</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let txn of filteredTransactions">
+
+            <td>{{ txn.date }}</td>
+
+            <td class="text-truncate" style="max-width: 250px;">
+              {{ txn.description }}
+            </td>
+
+            <!-- Badge for Type -->
+            <td>
+              <span
+                class="badge"
+                [ngClass]="{
+                  'bg-success': txn.type === 'Credit',
+                  'bg-danger': txn.type === 'Debit'
+                }"
+              >
+                {{ txn.type }}
+              </span>
+            </td>
+
+            <!-- Amount Styling -->
+            <td
+              [ngClass]="{
+                'text-success fw-bold': txn.type === 'Credit',
+                'text-danger fw-bold': txn.type === 'Debit'
+              }"
+            >
+              {{ txn.amount }}
+            </td>
+
+            <td>{{ txn.balance }}</td>
+
+          </tr>
+        </tbody>
+
+      </table>
+
+    </div>
+  </div>
+
+</div>
